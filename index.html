@@ -6,22 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>History Azerbaijan's</title>
 <style>
-body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:65px 15px;background:linear-gradient(#071426aa,#071426ee),url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=1200') center/cover}
-h1{font-size:38px;color:#e9c477}
-header p{font-size:17px}
-nav{background:#1c2a40;padding:15px;text-align:center}
-nav a{color:#e9c477;margin:10px;text-decoration:none}
-main{max-width:1000px;margin:auto;padding:20px}
-h2{color:#e9c477}
-input{width:90%;padding:13px;border-radius:8px;border:0;margin:10px 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#1c2a40;padding:18px;border-radius:12px;border:1px solid #35445b}
-.icon{font-size:42px}
-.card h3{color:#e9c477}
-.card p{line-height:1.6;color:#d5dce7}
-.card a{color:#e9c477}
-footer{text-align:center;padding:25px;color:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f3f4f6;font-family:Arial,sans-serif}
+header{text-align:center;padding:55px 18px;background:linear-gradient(120deg,#14243d,#34445c)}
+header h1{font-size:34px;color:#e8c477;margin:10px}
+header p{color:#d8dfeb}
+nav{background:#1c2b40;padding:14px;text-align:center;position:sticky;top:0}
+nav a{color:#f1d28b;text-decoration:none;margin:8px;font-size:14px}
+main{max-width:1050px;margin:auto;padding:20px}
+h2{color:#e8c477}
+input{width:100%;padding:14px;border:0;border-radius:8px;margin:10px 0 18px;font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{background:#293b55;color:white;border:1px solid #52627a;padding:10px;border-radius:8px}
+.filters button:focus,.filters button:hover{background:#80612d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#1c2b40;border:1px solid #35465e;border-radius:12px;padding:18px}
+.card h3{color:#f0ce83}
+.card p{line-height:1.6;color:#d5deeb}
+.card button{background:#80612d;color:white;border:0;padding:10px 14px;border-radius:7px}
+.detail{display:none;margin-top:12px;border-top:1px solid #52627a;padding-top:10px;line-height:1.7}
+footer{text-align:center;color:#aaa;padding:30px}
 </style>
 </head>
 <body>
@@ -31,41 +35,133 @@ footer{text-align:center;padding:25px;color:#aaa}
 <p>Dövlətlər • Xanlıqlar • Sərkərdələr • Üsyanlar</p>
 </header>
 <nav>
-<a href="#tarix">Tarix</a>
-<a href="#haqqinda">Haqqında</a>
-<a href="#menbeler">Mənbələr</a>
+<a href="#home">Ana səhifə</a>
+<a href="#history">Tarix</a>
+<a href="#about">Haqqımızda</a>
 </nav>
-<main id="tarix">
-<h2>Tarixi şəxsiyyətlər və dövlətlər</h2>
-<input id="search" placeholder="Tarixi mövzu axtar...">
-<div class="grid" id="cards">
-<div class="card"><div class="icon">🏛️</div><h3>Atropatena</h3><p>Atropatın hakimiyyəti ilə e.ə. IV əsrin sonunda yaranmış qədim dövlət.</p><a href="https://az.wikipedia.org/wiki/Atropatena">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">🏺</div><h3>Qafqaz Albaniyası</h3><p>Qafqazın şərqində mövcud olmuş qədim dövlət.</p><a href="https://az.wikipedia.org/wiki/Qafqaz_Albaniyası">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">👑</div><h3>Səfəvilər dövləti</h3><p>1501-ci ildə Şah İsmayıl Xətai tərəfindən qurulmuş dövlət.</p><a href="https://az.wikipedia.org/wiki/Səfəvilər_dövləti">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">🏰</div><h3>Qarabağ xanlığı</h3><p>Pənahəli xan tərəfindən XVIII əsrdə yaradılmış xanlıq.</p><a href="https://az.wikipedia.org/wiki/Qarabağ_xanlığı">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">🛡️</div><h3>Quba xanlığı</h3><p>Fətəli xanın dövründə güclənmiş Azərbaycan xanlığı.</p><a href="https://az.wikipedia.org/wiki/Quba_xanlığı">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">⚔️</div><h3>Nadir şah Əfşar</h3><p>Əfşarlar dövlətinin banisi və tanınmış sərkərdə.</p><a href="https://az.wikipedia.org/wiki/Nadir şah">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">📜</div><h3>Şah İsmayıl Xətai</h3><p>Səfəvilər dövlətinin qurucusu, hökmdar və şair.</p><a href="https://az.wikipedia.org/wiki/Şah İsmayıl_Xətai">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">✊</div><h3>Babək üsyanı</h3><p>IX əsrdə Abbasilər xilafətinə qarşı Xürrəmilər hərəkatı.</p><a href="https://az.wikipedia.org/wiki/Babək">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">🏹</div><h3>Puqaçov üsyanı</h3><p>1773–1775-ci illərdə Rusiya imperiyasında baş vermiş böyük üsyan.</p><a href="https://www.britannica.com/event/Pugachevs-Rebellion">Ətraflı oxu</a></div>
-<div class="card"><div class="icon">🌿</div><h3>Salavat Yulayev</h3><p>Başqırd tarixinin tanınmış şəxsiyyəti və Puqaçov üsyanının iştirakçısı.</p><a href="https://en.wikipedia.org/wiki/Salavat_Yulayev">Ətraflı oxu</a></div>
+<main id="home">
+<h2>Tarixi ensiklopediya</h2>
+<p>Tarixi şəxsiyyətləri, dövlətləri və hadisələri kəşf et.</p>
+<input id="search" placeholder="Məsələn: Səfəvilər, Babək, Qarabağ...">
+<div class="filters">
+<button onclick="filter('all')">Hamısı</button>
+<button onclick="filter('dovlet')">Dövlətlər</button>
+<button onclick="filter('xanliq')">Xanlıqlar</button>
+<button onclick="filter('sexs')">Şəxsiyyətlər</button>
+<button onclick="filter('isyан')">Üsyanlar</button>
 </div>
-<section id="haqqinda">
+<div class="grid" id="history">
+
+<div class="card" data-type="dovlet">
+<h3>🏛️ Atropatena</h3>
+<p>Yaranması: e.ə. IV əsrin sonu. Banisi Atropat hesab olunur.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Atropatena qədim Azərbaycan tarixində mühüm yer tutan dövlətlərdən biridir. Adı Atropatın adı ilə bağlıdır. Ərazisi əsasən Cənubi Azərbaycan və ətraf bölgələri əhatə edirdi. Müxtəlif dövrlərdə Selevkilər və Parfiya ilə siyasi əlaqələri olmuşdur.</div>
+</div>
+
+<div class="card" data-type="dovlet">
+<h3>🏺 Qafqaz Albaniyası</h3>
+<p>Qafqazın şərqində mövcud olmuş qədim dövlət.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Qafqaz Albaniyası antik dövrdə indiki Azərbaycan Respublikasının böyük hissəsini və ətraf əraziləri əhatə edən qədim dövlət idi. Paytaxtı müxtəlif dövrlərdə Qəbələ və Bərdə olmuşdur. Albaniyada yerli tayfalar, özünəməxsus mədəniyyət və dövlətçilik ənənələri mövcud idi.</div>
+</div>
+
+<div class="card" data-type="dovlet">
+<h3>👑 Səfəvilər dövləti</h3>
+<p>1501-ci ildə Şah İsmayıl Xətai tərəfindən quruldu.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Səfəvilər dövləti 1501-ci ildə Şah İsmayılın Təbrizdə şah elan edilməsi ilə yarandı. Dövlətin əsas siyasi mərkəzlərindən biri Təbriz idi. Səfəvilər dövründə Azərbaycan türkcəsi saray və ədəbiyyat mühitində mühüm yer tuturdu. Şah I Abbas dövründə dövlət gücləndi və paytaxt İsfahana köçürüldü.</div>
+</div>
+
+<div class="card" data-type="dovlet">
+<h3>🐎 Əfşarlar dövləti</h3>
+<p>1736-cı ildə Nadir şah tərəfindən quruldu.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Nadir şah Əfşar 1736-cı ildə Muğanda şah elan edildi. Əfşarlar dövləti İran, Cənubi Qafqaz, Orta Asiyanın bir hissəsi və Hindistana qədər uzanan geniş ərazilərdə hakimiyyət qurdu. Nadir şah güclü hərbi yürüşləri ilə tanınırdı.</div>
+</div>
+
+<div class="card" data-type="xanliq">
+<h3>🏰 Qarabağ xanlığı</h3>
+<p>XVIII əsrdə Pənahəli xan tərəfindən yaradıldı.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Qarabağ xanlığı XVIII əsrin ortalarında Pənahəli xan tərəfindən yaradılmışdır. Əvvəlcə Bayat və Şahbulaq qalaları mühüm mərkəz olmuş, daha sonra Şuşa şəhəri xanlığın əsas mərkəzinə çevrilmişdir. İbrahimxəlil xanın dövründə xanlıq bölgənin mühüm siyasi qüvvələrindən biri idi.</div>
+</div>
+
+<div class="card" data-type="xanliq">
+<h3>🛡️ Quba xanlığı</h3>
+<p>Fətəli xanın dövründə güclənmiş Azərbaycan xanlığı.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Quba xanlığı XVIII əsrdə Azərbaycanın şimal-şərqində mövcud olmuşdur. Fətəli xan hakimiyyəti dövründə xanlığın ərazisini genişləndirmiş və bir sıra xanlıqları öz təsiri altına almışdır. Quba xanlığı bölgənin siyasi həyatında mühüm rol oynamışdır.</div>
+</div>
+
+<div class="card" data-type="xanliq">
+<h3>🏯 Şəki xanlığı</h3>
+<p>Hacı Çələbi xanın rəhbərliyi ilə güclənmişdir.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Şəki xanlığı XVIII əsrdə yaranmış Azərbaycan xanlıqlarından biridir. Hacı Çələbi xan xanlığın müstəqilliyini möhkəmləndirmiş və bölgədə nüfuzunu artırmışdır. Şəki xanlığı ticarət, sənətkarlıq və ipəkçiliklə də tanınırdı.</div>
+</div>
+
+<div class="card" data-type="sexs">
+<h3>⚔️ Şah İsmayıl Xətai</h3>
+<p>Səfəvilər dövlətinin qurucusu və şair.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Şah İsmayıl 1487-ci ildə anadan olmuşdur. 1501-ci ildə Təbrizdə hakimiyyətini elan edərək Səfəvilər dövlətini qurmuşdur. O, Xətai təxəllüsü ilə Azərbaycan türkcəsində şeirlər yazmışdır. 1514-cü ildə Çaldıran döyüşündə Osmanlı hökmdarı I Səlimə məğlub olmuşdur.</div>
+</div>
+
+<div class="card" data-type="sexs">
+<h3>👑 Nadir şah Əfşar</h3>
+<p>XVIII əsrin tanınmış hökmdar və sərkərdəsi.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Nadir şah 1688-ci ildə Xorasan bölgəsində anadan olmuşdur. Hərbi uğurları nəticəsində böyük imperiya yaratmışdır. 1739-cu ildə Hindistana yürüş etmiş və Dehlini ələ keçirmişdir. 1747-ci ildə öldürülmüşdür.</div>
+</div>
+
+<div class="card" data-type="sexs">
+<h3>🗡️ Babək</h3>
+<p>Xürrəmilər hərəkatının tanınmış rəhbəri.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Babək IX əsrdə Abbasilər xilafətinə qarşı Xürrəmilər hərəkatına rəhbərlik etmişdir. Hərəkatın əsas mərkəzlərindən biri Bəzz qalası idi. Babək uzun müddət xilafət qoşunlarına müqavimət göstərmiş, 837-ci ildə Bəzz qalası tutulmuş və Babək əsir alınmışdır.</div>
+</div>
+
+<div class="card" data-type="isyан">
+<h3>✊ Babək hərəkatı</h3>
+<p>IX əsrdə Abbasilər xilafətinə qarşı mübarizə.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Xürrəmilər hərəkatı Azərbaycanda və ətraf bölgələrdə Abbasilər xilafətinə qarşı uzunmüddətli mübarizə aparmışdır. Babəkin rəhbərliyi dövründə hərəkat genişlənmiş və xilafət üçün ciddi siyasi-hərbi problemə çevrilmişdir.</div>
+</div>
+
+<div class="card" data-type="isyан">
+<h3>🏹 Puqaçov üsyanı</h3>
+<p>1773–1775-ci illərdə Rusiya imperiyasında baş vermiş üsyan.</p>
+<button onclick="details(this)">Ətraflı məlumat</button>
+<div class="detail">Yemelyan Puqaçovun rəhbərlik etdiyi üsyanda kazaklar, kəndlilər, başqırdlar və tatarlar iştirak edirdilər. Salavat Yulayev də üsyanın tanınmış iştirakçılarından idi. Üsyan Rusiya imperiyası tərəfindən yatırıldı və Puqaçov 1775-ci ildə edam edildi.</div>
+</div>
+
+</div>
+<section id="about">
 <h2>Sayt haqqında</h2>
-<p>History Azerbaijan's Azərbaycan və Türk tarixini tanıtmaq üçün hazırlanmış maarifləndirici layihədir.</p>
-<p>Layihənin ideya müəllifi: istifadəçi. Hazırlanma dəstəyi: ChatGPT (OpenAI).</p>
-</section>
-<section id="menbeler">
-<h2>Mənbələr</h2>
-<p><a href="https://www.britannica.com/">Britannica</a> · <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> · <a href="https://www.iranicaonline.org/">Encyclopaedia Iranica</a></p>
+<p>History Azerbaijan's Azərbaycan və Türk tarixini öyrənmək və tanıtmaq məqsədi daşıyan maarifləndirici layihədir.</p>
+<p>Layihənin ideya müəllifi: Yusif İbrahimov.</p>
+<p>Hazırlanma dəstəyi: ChatGPT (OpenAI).</p>
+<p>Tarixi məlumatlar ümumi tarixi mənbələr əsasında hazırlanmışdır. Mübahisəli məsələlər ayrıca araşdırılmalıdır.</p>
 </section>
 </main>
 <footer>© 2026 History Azerbaijan's</footer>
 <script>
-document.getElementById('search').addEventListener('input',function(){
-let q=this.value.toLocaleLowerCase('az');
-document.querySelectorAll('.card').forEach(c=>{
-c.style.display=c.innerText.toLocaleLowerCase('az').includes(q)?'':'none';
+function details(btn){
+let box=btn.nextElementSibling;
+let open=box.style.display==="block";
+box.style.display=open?"none":"block";
+btn.textContent=open?"Ətraflı məlumat":"Bağla";
+}
+function filter(type){
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=(type==="all"||card.dataset.type===type)?"block":"none";
+});
+}
+document.getElementById("search").addEventListener("input",function(){
+let q=this.value.toLocaleLowerCase("az");
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.innerText.toLocaleLowerCase("az").includes(q)?"block":"none";
 });
 });
 </script>
