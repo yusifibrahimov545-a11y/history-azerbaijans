@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History Azerbaijan's</title>
+<style>
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:65px 15px;background:linear-gradient(#071426aa,#071426ee),url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=1200') center/cover}
+h1{font-size:38px;color:#e9c477}
+header p{font-size:17px}
+nav{background:#1c2a40;padding:15px;text-align:center}
+nav a{color:#e9c477;margin:10px;text-decoration:none}
+main{max-width:1000px;margin:auto;padding:20px}
+h2{color:#e9c477}
+input{width:90%;padding:13px;border-radius:8px;border:0;margin:10px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#1c2a40;padding:18px;border-radius:12px;border:1px solid #35445b}
+.icon{font-size:42px}
+.card h3{color:#e9c477}
+.card p{line-height:1.6;color:#d5dce7}
+.card a{color:#e9c477}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>HISTORY AZERBAIJAN'S</h1>
+<p>Azərbaycan və Türk tarixinin izində</p>
+<p>Dövlətlər • Xanlıqlar • Sərkərdələr • Üsyanlar</p>
+</header>
+<nav>
+<a href="#tarix">Tarix</a>
+<a href="#haqqinda">Haqqında</a>
+<a href="#menbeler">Mənbələr</a>
+</nav>
+<main id="tarix">
+<h2>Tarixi şəxsiyyətlər və dövlətlər</h2>
+<input id="search" placeholder="Tarixi mövzu axtar...">
+<div class="grid" id="cards">
+<div class="card"><div class="icon">🏛️</div><h3>Atropatena</h3><p>Atropatın hakimiyyəti ilə e.ə. IV əsrin sonunda yaranmış qədim dövlət.</p><a href="https://az.wikipedia.org/wiki/Atropatena">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">🏺</div><h3>Qafqaz Albaniyası</h3><p>Qafqazın şərqində mövcud olmuş qədim dövlət.</p><a href="https://az.wikipedia.org/wiki/Qafqaz_Albaniyası">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">👑</div><h3>Səfəvilər dövləti</h3><p>1501-ci ildə Şah İsmayıl Xətai tərəfindən qurulmuş dövlət.</p><a href="https://az.wikipedia.org/wiki/Səfəvilər_dövləti">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">🏰</div><h3>Qarabağ xanlığı</h3><p>Pənahəli xan tərəfindən XVIII əsrdə yaradılmış xanlıq.</p><a href="https://az.wikipedia.org/wiki/Qarabağ_xanlığı">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">🛡️</div><h3>Quba xanlığı</h3><p>Fətəli xanın dövründə güclənmiş Azərbaycan xanlığı.</p><a href="https://az.wikipedia.org/wiki/Quba_xanlığı">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">⚔️</div><h3>Nadir şah Əfşar</h3><p>Əfşarlar dövlətinin banisi və tanınmış sərkərdə.</p><a href="https://az.wikipedia.org/wiki/Nadir şah">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">📜</div><h3>Şah İsmayıl Xətai</h3><p>Səfəvilər dövlətinin qurucusu, hökmdar və şair.</p><a href="https://az.wikipedia.org/wiki/Şah İsmayıl_Xətai">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">✊</div><h3>Babək üsyanı</h3><p>IX əsrdə Abbasilər xilafətinə qarşı Xürrəmilər hərəkatı.</p><a href="https://az.wikipedia.org/wiki/Babək">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">🏹</div><h3>Puqaçov üsyanı</h3><p>1773–1775-ci illərdə Rusiya imperiyasında baş vermiş böyük üsyan.</p><a href="https://www.britannica.com/event/Pugachevs-Rebellion">Ətraflı oxu</a></div>
+<div class="card"><div class="icon">🌿</div><h3>Salavat Yulayev</h3><p>Başqırd tarixinin tanınmış şəxsiyyəti və Puqaçov üsyanının iştirakçısı.</p><a href="https://en.wikipedia.org/wiki/Salavat_Yulayev">Ətraflı oxu</a></div>
+</div>
+<section id="haqqinda">
+<h2>Sayt haqqında</h2>
+<p>History Azerbaijan's Azərbaycan və Türk tarixini tanıtmaq üçün hazırlanmış maarifləndirici layihədir.</p>
+<p>Layihənin ideya müəllifi: istifadəçi. Hazırlanma dəstəyi: ChatGPT (OpenAI).</p>
+</section>
+<section id="menbeler">
+<h2>Mənbələr</h2>
+<p><a href="https://www.britannica.com/">Britannica</a> · <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> · <a href="https://www.iranicaonline.org/">Encyclopaedia Iranica</a></p>
+</section>
+</main>
+<footer>© 2026 History Azerbaijan's</footer>
+<script>
+document.getElementById('search').addEventListener('input',function(){
+let q=this.value.toLocaleLowerCase('az');
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLocaleLowerCase('az').includes(q)?'':'none';
+});
+});
+</script>
+</body>
+</html>
