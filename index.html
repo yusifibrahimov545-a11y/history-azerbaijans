@@ -1,169 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="az">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>History Azerbaijan's</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f3f4f6;font-family:Arial,sans-serif}
-header{text-align:center;padding:55px 18px;background:linear-gradient(120deg,#14243d,#34445c)}
-header h1{font-size:34px;color:#e8c477;margin:10px}
-header p{color:#d8dfeb}
-nav{background:#1c2b40;padding:14px;text-align:center;position:sticky;top:0}
-nav a{color:#f1d28b;text-decoration:none;margin:8px;font-size:14px}
-main{max-width:1050px;margin:auto;padding:20px}
-h2{color:#e8c477}
-input{width:100%;padding:14px;border:0;border-radius:8px;margin:10px 0 18px;font-size:16px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filters button{background:#293b55;color:white;border:1px solid #52627a;padding:10px;border-radius:8px}
-.filters button:focus,.filters button:hover{background:#80612d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#1c2b40;border:1px solid #35465e;border-radius:12px;padding:18px}
-.card h3{color:#f0ce83}
-.card p{line-height:1.6;color:#d5deeb}
-.card button{background:#80612d;color:white;border:0;padding:10px 14px;border-radius:7px}
-.detail{display:none;margin-top:12px;border-top:1px solid #52627a;padding-top:10px;line-height:1.7}
-footer{text-align:center;color:#aaa;padding:30px}
-</style>
-</head>
+:root{--bg:#0d1522;--panel:#19283c;--gold:#e8c477;--muted:#bac7d8;--line:#354963}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f6fa;font:16px/1.7 Arial,sans-serif}body.lock{overflow:hidden}
+header{padding:44px 15px;text-align:center;background:linear-gradient(130deg,#14243d,#34445c)}header h1{margin:0;color:var(--gold);font-size:clamp(28px,5vw,44px)}header p{color:#d8dfeb;margin:8px 0}
+nav{position:sticky;top:0;z-index:4;background:#142238;padding:12px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}nav a{color:#f1d28b;text-decoration:none}
+main{max-width:1150px;margin:auto;padding:20px 15px}h2{color:var(--gold)}.muted{color:var(--muted)}
+.daily{padding:22px;border:1px solid #52647b;border-radius:15px;background:linear-gradient(120deg,#263e5c,#17263a);margin-bottom:30px}.eyebrow,.tag{color:var(--gold);font-size:12px;letter-spacing:1px;text-transform:uppercase}.daily h2{margin:6px 0}.date{font-size:12px;color:#aebbd0}
+input{width:100%;padding:14px;border-radius:9px;border:1px solid var(--line);font-size:16px;margin:10px 0 16px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters button,.close{background:#293d58;color:white;border:1px solid #536781;padding:10px 13px;border-radius:8px;cursor:pointer}.filters button.active{background:#80612d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}.card img{width:100%;height:155px;object-fit:cover;background:#26384e}.cardbody{padding:15px;display:flex;flex-direction:column;flex:1}.card h3{color:#f0ce83;margin:5px 0}.card p{color:#d5deeb;margin:5px 0 14px}.card button{align-self:flex-start;margin-top:auto;background:#80612d;color:white;border:0;padding:10px 14px;border-radius:7px;cursor:pointer}
+.reader{display:none;position:fixed;inset:0;z-index:20;background:#0c1420;overflow:auto}.reader.open{display:block}.readerbar{position:sticky;top:0;background:#101d30;border-bottom:1px solid var(--line);padding:12px 15px;display:flex;justify-content:space-between;align-items:center}.readerbar b{color:var(--gold)}.article{max-width:900px;margin:auto;padding:16px 20px 60px}.article img{width:100%;max-height:420px;object-fit:cover;border-radius:13px}.article h1{font-size:clamp(28px,5vw,42px);line-height:1.2;color:var(--gold)}.article h2{margin-top:28px}.article p{font-size:17px;line-height:1.9;color:#e0e7f0}.article .meta{font-size:13px;color:#9fb0c5}
+footer{text-align:center;padding:30px;color:#9ba9bc;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:600px){.article{padding:12px 16px 45px}.article p{font-size:16px}}
+</style></head>
 <body>
-<header>
-<h1>HISTORY AZERBAIJAN'S</h1>
-<p>Azərbaycan və Türk tarixinin izində</p>
-<p>Dövlətlər • Xanlıqlar • Sərkərdələr • Üsyanlar</p>
-</header>
-<nav>
-<a href="#home">Ana səhifə</a>
-<a href="#history">Tarix</a>
-<a href="#about">Haqqımızda</a>
-</nav>
-<main id="home">
-<h2>Tarixi ensiklopediya</h2>
-<p>Tarixi şəxsiyyətləri, dövlətləri və hadisələri kəşf et.</p>
-<input id="search" placeholder="Məsələn: Səfəvilər, Babək, Qarabağ...">
-<div class="filters">
-<button onclick="filter('all')">Hamısı</button>
-<button onclick="filter('dovlet')">Dövlətlər</button>
-<button onclick="filter('xanliq')">Xanlıqlar</button>
-<button onclick="filter('sexs')">Şəxsiyyətlər</button>
-<button onclick="filter('isyан')">Üsyanlar</button>
-</div>
-<div class="grid" id="history">
-
-<div class="card" data-type="dovlet">
-<h3>🏛️ Atropatena</h3>
-<p>Yaranması: e.ə. IV əsrin sonu. Banisi Atropat hesab olunur.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Atropatena qədim Azərbaycan tarixində mühüm yer tutan dövlətlərdən biridir. Adı Atropatın adı ilə bağlıdır. Ərazisi əsasən Cənubi Azərbaycan və ətraf bölgələri əhatə edirdi. Müxtəlif dövrlərdə Selevkilər və Parfiya ilə siyasi əlaqələri olmuşdur.</div>
-</div>
-
-<div class="card" data-type="dovlet">
-<h3>🏺 Qafqaz Albaniyası</h3>
-<p>Qafqazın şərqində mövcud olmuş qədim dövlət.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Qafqaz Albaniyası antik dövrdə indiki Azərbaycan Respublikasının böyük hissəsini və ətraf əraziləri əhatə edən qədim dövlət idi. Paytaxtı müxtəlif dövrlərdə Qəbələ və Bərdə olmuşdur. Albaniyada yerli tayfalar, özünəməxsus mədəniyyət və dövlətçilik ənənələri mövcud idi.</div>
-</div>
-
-<div class="card" data-type="dovlet">
-<h3>👑 Səfəvilər dövləti</h3>
-<p>1501-ci ildə Şah İsmayıl Xətai tərəfindən quruldu.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Səfəvilər dövləti 1501-ci ildə Şah İsmayılın Təbrizdə şah elan edilməsi ilə yarandı. Dövlətin əsas siyasi mərkəzlərindən biri Təbriz idi. Səfəvilər dövründə Azərbaycan türkcəsi saray və ədəbiyyat mühitində mühüm yer tuturdu. Şah I Abbas dövründə dövlət gücləndi və paytaxt İsfahana köçürüldü.</div>
-</div>
-
-<div class="card" data-type="dovlet">
-<h3>🐎 Əfşarlar dövləti</h3>
-<p>1736-cı ildə Nadir şah tərəfindən quruldu.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Nadir şah Əfşar 1736-cı ildə Muğanda şah elan edildi. Əfşarlar dövləti İran, Cənubi Qafqaz, Orta Asiyanın bir hissəsi və Hindistana qədər uzanan geniş ərazilərdə hakimiyyət qurdu. Nadir şah güclü hərbi yürüşləri ilə tanınırdı.</div>
-</div>
-
-<div class="card" data-type="xanliq">
-<h3>🏰 Qarabağ xanlığı</h3>
-<p>XVIII əsrdə Pənahəli xan tərəfindən yaradıldı.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Qarabağ xanlığı XVIII əsrin ortalarında Pənahəli xan tərəfindən yaradılmışdır. Əvvəlcə Bayat və Şahbulaq qalaları mühüm mərkəz olmuş, daha sonra Şuşa şəhəri xanlığın əsas mərkəzinə çevrilmişdir. İbrahimxəlil xanın dövründə xanlıq bölgənin mühüm siyasi qüvvələrindən biri idi.</div>
-</div>
-
-<div class="card" data-type="xanliq">
-<h3>🛡️ Quba xanlığı</h3>
-<p>Fətəli xanın dövründə güclənmiş Azərbaycan xanlığı.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Quba xanlığı XVIII əsrdə Azərbaycanın şimal-şərqində mövcud olmuşdur. Fətəli xan hakimiyyəti dövründə xanlığın ərazisini genişləndirmiş və bir sıra xanlıqları öz təsiri altına almışdır. Quba xanlığı bölgənin siyasi həyatında mühüm rol oynamışdır.</div>
-</div>
-
-<div class="card" data-type="xanliq">
-<h3>🏯 Şəki xanlığı</h3>
-<p>Hacı Çələbi xanın rəhbərliyi ilə güclənmişdir.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Şəki xanlığı XVIII əsrdə yaranmış Azərbaycan xanlıqlarından biridir. Hacı Çələbi xan xanlığın müstəqilliyini möhkəmləndirmiş və bölgədə nüfuzunu artırmışdır. Şəki xanlığı ticarət, sənətkarlıq və ipəkçiliklə də tanınırdı.</div>
-</div>
-
-<div class="card" data-type="sexs">
-<h3>⚔️ Şah İsmayıl Xətai</h3>
-<p>Səfəvilər dövlətinin qurucusu və şair.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Şah İsmayıl 1487-ci ildə anadan olmuşdur. 1501-ci ildə Təbrizdə hakimiyyətini elan edərək Səfəvilər dövlətini qurmuşdur. O, Xətai təxəllüsü ilə Azərbaycan türkcəsində şeirlər yazmışdır. 1514-cü ildə Çaldıran döyüşündə Osmanlı hökmdarı I Səlimə məğlub olmuşdur.</div>
-</div>
-
-<div class="card" data-type="sexs">
-<h3>👑 Nadir şah Əfşar</h3>
-<p>XVIII əsrin tanınmış hökmdar və sərkərdəsi.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Nadir şah 1688-ci ildə Xorasan bölgəsində anadan olmuşdur. Hərbi uğurları nəticəsində böyük imperiya yaratmışdır. 1739-cu ildə Hindistana yürüş etmiş və Dehlini ələ keçirmişdir. 1747-ci ildə öldürülmüşdür.</div>
-</div>
-
-<div class="card" data-type="sexs">
-<h3>🗡️ Babək</h3>
-<p>Xürrəmilər hərəkatının tanınmış rəhbəri.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Babək IX əsrdə Abbasilər xilafətinə qarşı Xürrəmilər hərəkatına rəhbərlik etmişdir. Hərəkatın əsas mərkəzlərindən biri Bəzz qalası idi. Babək uzun müddət xilafət qoşunlarına müqavimət göstərmiş, 837-ci ildə Bəzz qalası tutulmuş və Babək əsir alınmışdır.</div>
-</div>
-
-<div class="card" data-type="isyан">
-<h3>✊ Babək hərəkatı</h3>
-<p>IX əsrdə Abbasilər xilafətinə qarşı mübarizə.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Xürrəmilər hərəkatı Azərbaycanda və ətraf bölgələrdə Abbasilər xilafətinə qarşı uzunmüddətli mübarizə aparmışdır. Babəkin rəhbərliyi dövründə hərəkat genişlənmiş və xilafət üçün ciddi siyasi-hərbi problemə çevrilmişdir.</div>
-</div>
-
-<div class="card" data-type="isyан">
-<h3>🏹 Puqaçov üsyanı</h3>
-<p>1773–1775-ci illərdə Rusiya imperiyasında baş vermiş üsyan.</p>
-<button onclick="details(this)">Ətraflı məlumat</button>
-<div class="detail">Yemelyan Puqaçovun rəhbərlik etdiyi üsyanda kazaklar, kəndlilər, başqırdlar və tatarlar iştirak edirdilər. Salavat Yulayev də üsyanın tanınmış iştirakçılarından idi. Üsyan Rusiya imperiyası tərəfindən yatırıldı və Puqaçov 1775-ci ildə edam edildi.</div>
-</div>
-
-</div>
-<section id="about">
-<h2>Sayt haqqında</h2>
-<p>History Azerbaijan's Azərbaycan və Türk tarixini öyrənmək və tanıtmaq məqsədi daşıyan maarifləndirici layihədir.</p>
-<p>Layihənin ideya müəllifi: Yusif İbrahimov.</p>
-<p>Hazırlanma dəstəyi: ChatGPT (OpenAI).</p>
-<p>Tarixi məlumatlar ümumi tarixi mənbələr əsasında hazırlanmışdır. Mübahisəli məsələlər ayrıca araşdırılmalıdır.</p>
-</section>
-</main>
-<footer>© 2026 History Azerbaijan's</footer>
+<header id="top"><h1>HISTORY AZERBAIJAN'S</h1><p>Azərbaycan tarixindən dünya tarixinin dərinliklərinə</p><p>Dövlətlər · Xanlıqlar · Sərkərdələr · Sivilizasiyalar · Mifologiyalar</p></header>
+<nav><a href="#top">Ana səhifə</a><a href="#daily">Günün faktı</a><a href="#library">Ensiklopediya</a><a href="#about">Haqqımızda</a></nav>
+<main>
+<section class="daily" id="daily"><div class="eyebrow">✦ GÜNÜN MARAQLI FAKTI</div><h2 id="factTitle"></h2><p id="factBody"></p><div class="date" id="factDate"></div></section>
+<section id="library"><h2>Tarixi ensiklopediya</h2><p class="muted">Mövzunu seç. Məqalə bu saytın daxilində tam ekran oxu rejimində açılacaq.</p>
+<input id="search" placeholder="Mövzu axtar: Səfəvilər, Roma, Odin, Misir...">
+<div class="filters" id="filters"><button class="active" data-cat="all">Hamısı</button><button data-cat="az">Azərbaycan tarixi</button><button data-cat="world">Dünya tarixi</button><button data-cat="myth">Mifologiya</button><button data-cat="people">Şəxsiyyətlər</button></div>
+<div class="grid" id="grid"></div><p class="muted" id="empty" hidden>Nəticə tapılmadı.</p></section>
+<section id="about"><h2>Sayt haqqında</h2><p class="muted">History Azerbaijan's Azərbaycan tarixini qorumaqla yanaşı, dünya tarixini, qədim sivilizasiyaları və mifologiyaları öyrənmək üçün yaradılmış maarifləndirici ensiklopediyadır.</p><p>Layihənin ideya müəllifi: Yusif İbrahimov.</p><p>Hazırlanma dəstəyi: ChatGPT (OpenAI).</p></section>
+</main><footer>© 2026 History Azerbaijan's</footer>
+<div class="reader" id="reader"><div class="readerbar"><b>HISTORY AZERBAIJAN'S · OXU REJİMİ</b><button class="close" id="close">✕ Bağla</button></div><article class="article" id="article"></article></div>
 <script>
-function details(btn){
-let box=btn.nextElementSibling;
-let open=box.style.display==="block";
-box.style.display=open?"none":"block";
-btn.textContent=open?"Ətraflı məlumat":"Bağla";
-}
-function filter(type){
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=(type==="all"||card.dataset.type===type)?"block":"none";
-});
-}
-document.getElementById("search").addEventListener("input",function(){
-let q=this.value.toLocaleLowerCase("az");
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLocaleLowerCase("az").includes(q)?"block":"none";
-});
-});
-</script>
-</body>
-</html>
+const articles=[
+{t:"Atropatena",c:"az",tag:"Azərbaycan tarixi · Dövlət",date:"e.ə. IV əsrin sonu – eramızın ilk əsrləri",img:"https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85",s:"Qədim Azərbaycan dövlətçilik tarixinin mühüm mərhələlərindən biri.",b:[["Yaranması və adı","Atropatena adı Atropatın adı ilə bağlıdır. Əhəmənilər dövlətinin süqutundan və Makedoniyalı İsgəndərin yürüşlərindən sonra Atropat bölgədə öz hakimiyyətini möhkəmləndirdi. E.ə. IV əsrin sonlarında burada müstəqil siyasi qurum formalaşdı."],["Ərazisi və siyasi həyatı","Atropatena əsasən tarixi Midiya ərazisinin şimal-qərb hissəsində, indiki Cənubi Azərbaycan və ona yaxın bölgələrdə yerləşirdi. Dövlət Selevkilər və Parfiya kimi böyük siyasi qüvvələrlə münasibətlər qurur, bəzən mübarizə aparır, bəzən siyasi tarazlığı qoruyurdu."],["Təsərrüfat və mədəniyyət","Əkinçilik, maldarlıq, sənətkarlıq və ticarət mühüm yer tuturdu. Bölgənin coğrafi mövqeyi onu Cənubi Qafqaz, İran yaylası və Mesopotamiya arasında əlaqə məkanına çevirirdi."],["Tarixi əhəmiyyəti","Atropatena qədim Azərbaycan tarixində dövlətçilik ənənələrinin öyrənilməsi baxımından mühüm mərhələdir. Azərbaycan adının mənşəyi ilə bağlı elmi müzakirələrdə Atropatena adı xüsusi yer tutur."]]},
+{t:"Qafqaz Albaniyası",c:"az",tag:"Azərbaycan tarixi · Dövlət",date:"Antik dövr – erkən orta əsrlər",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1200&q=85",s:"Qafqazın şərqində mövcud olmuş qədim dövlət və mədəniyyət mərkəzi.",b:[["Ərazisi və yaranması","Qafqaz Albaniyası antik dövrdə Cənubi Qafqazın şərqində yaranmış dövlət idi. Ərazisi dövrlərə görə dəyişir, əsasən indiki Azərbaycan Respublikasının böyük hissəsini və qonşu bölgələri əhatə edirdi."],["Şəhərləri və idarəçilik","Qəbələ uzun müddət mühüm siyasi mərkəz olmuş, sonrakı dövrlərdə Bərdə böyük şəhər və idarəçilik mərkəzinə çevrilmişdir. Şəhərlərdə sənətkarlıq və ticarət inkişaf edirdi."],["Din və mədəniyyət","Albaniyada müxtəlif inanclar mövcud olmuş, erkən orta əsrlərdə xristianlıq yayılmışdır. Alban kilsəsi bölgənin dini və mədəni tarixində rol oynamışdır. Alban əlifbası və yazı ənənəsi tədqiqatçıların diqqət mərkəzindədir."],["Böyük dövlətlərlə münasibətlər","Albaniya Roma, Parfiya, Sasani və başqa güclərin maraqlarının kəsişdiyi ərazidə yerləşirdi. Buna görə dövlət müxtəlif dövrlərdə müstəqilliyini qorumağa və siyasi tarazlıq yaratmağa çalışırdı."]]},
+{t:"Səfəvilər dövləti",c:"az",tag:"Azərbaycan tarixi · Dövlət",date:"1501–1736",img:"https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=85",s:"Şah İsmayılın yaratdığı, Yaxın Şərqin siyasi tarixini dəyişən dövlət.",b:[["Yaranması","Səfəvilər sülaləsinin kökləri Ərdəbildəki Səfəviyyə sufi ordeninə gedib çıxır. Şah İsmayılın rəhbərliyi ilə Qızılbaş qüvvələri 1501-ci ildə Təbrizə daxil oldular və İsmayıl şah elan edildi."],["Ərazi və idarəçilik","Dövlət müxtəlif dövrlərdə Azərbaycan, İran, Cənubi Qafqaz, İraq və başqa bölgələri əhatə etmişdir. Paytaxt əvvəl Təbriz, sonra Qəzvin, I Şah Abbas dövründə isə İsfahan olmuşdur."],["Mədəniyyət","Səfəvi dövründə Azərbaycan türkcəsi saray, ordu və ədəbi mühitdə işlənirdi. Şah İsmayıl Xətai bu dildə şeirlər yazmışdır. Memarlıq, xalçaçılıq, miniatür sənəti və ticarət inkişaf etmişdi."],["Çaldıran və süqut","1514-cü il Çaldıran döyüşü Osmanlı-Səfəvi rəqabətinin əsas hadisələrindən biri oldu. I Şah Abbas dövründə dövlət gücləndi. XVIII əsrin əvvəllərində böhran və xarici hücumlar dövləti zəiflətdi; 1736-cı ildə Səfəvi hakimiyyəti sona çatdı."]]},
+{t:"Əfşarlar dövləti",c:"az",tag:"Azərbaycan tarixi · Dövlət",date:"1736–1796 (sülalə hakimiyyəti)",img:"https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=85",s:"Nadir şahın hərbi-siyasi yüksəlişi ilə formalaşmış imperiya.",b:[["Nadir şahın yüksəlişi","Nadirqulu xan Əfşar XVIII əsrin əvvəllərində Səfəvi dövlətinin zəiflədiyi şəraitdə hərbi istedadı ilə önə çıxdı. Əfqan qüvvələrinə qarşı mübarizə və Osmanlılarla müharibələr zamanı nüfuzunu artırdı. 1736-cı ildə Muğan qurultayında şah elan edildi."],["İmperiyanın genişlənməsi","Nadir şahın yürüşləri nəticəsində dövlətin sərhədləri Hindistanın şimalına, Orta Asiyaya və Qafqaza qədər genişləndi. 1739-cu ildə Dehlinin tutulması onun ən məşhur yürüşlərindən biri oldu."],["İdarəçilik çətinlikləri","Geniş əraziləri idarə etmək və müharibələri maliyyələşdirmək çətin idi. Ağır vergi yükü və sərt idarəçilik narazılıqları artırdı."],["Süqut","Nadir şah 1747-ci ildə öldürüldü. Onun ölümündən sonra mərkəzi hakimiyyət zəiflədi, imperiya parçalandı və bölgədə xanlıqların yüksəlişi üçün şərait yarandı."]]},
+{t:"Qarabağ xanlığı",c:"az",tag:"Azərbaycan tarixi · Xanlıq",date:"XVIII əsr – 1822",img:"https://images.unsplash.com/photo-1605640840605-14ac1855827b?auto=format&fit=crop&w=1200&q=85",s:"Pənahəli xan tərəfindən yaradılmış, Şuşanı mərkəzə çevirmiş xanlıq.",b:[["Yaranması","Qarabağ xanlığı XVIII əsrin ortalarında Pənahəli xan tərəfindən yaradıldı. Nadir şahın ölümündən sonra bölgədə yaranan siyasi şərait xanlığın müstəqil fəaliyyətinə imkan verdi."],["Qalalar və Şuşa","Pənahəli xan əvvəl Bayat və Şahbulaq qalalarını möhkəmləndirdi. 1750-ci illərdə Şuşa qalasının salınması müdafiə və idarəçilik üçün mühüm addım oldu. Şuşa zamanla siyasi, iqtisadi və mədəni mərkəzə çevrildi."],["İbrahimxəlil xanın dövrü","İbrahimxəlil xan qonşu xanlıqlar, Kartli-Kaxetiya, Rusiya və İran arasında mürəkkəb münasibətlər şəraitində siyasət aparırdı."],["Xanlığın ləğvi","1805-ci il Kürəkçay müqaviləsindən sonra xanlıq Rusiya imperiyasının təsiri altına düşdü. 1822-ci ildə xanlıq ləğv edilərək imperiyanın inzibati idarəçiliyinə daxil edildi."]]},
+{t:"Quba xanlığı",c:"az",tag:"Azərbaycan tarixi · Xanlıq",date:"XVIII əsr – 1806",img:"https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=85",s:"Fətəli xanın dövründə Şimal-Şərqi Azərbaycanın güclü siyasi mərkəzlərindən biri.",b:[["Mövqeyi","Quba xanlığı XVIII əsrdə Azərbaycanın şimal-şərqində formalaşmış siyasi qurumlardan biri idi. Quba bölgəsinin coğrafi mövqeyi Xəzər sahili və dağlıq ərazilərlə əlaqələr üçün əlverişli idi."],["Fətəli xanın siyasəti","Fətəli xan XVIII əsrin ikinci yarısında xanlığın qüdrətini artırdı. Dərbənd, Bakı və başqa ərazilər uğrunda siyasi mübarizə apardı, bir sıra xanlıqları öz təsiri altında birləşdirməyə çalışdı."],["Xarici münasibətlər","Quba xanlığı digər Azərbaycan xanlıqları, Dağıstan hakimləri, Rusiya və İranla mürəkkəb münasibətlər saxlayırdı. Fətəli xanın ölümündən sonra siyasi gücü zəiflədi."],["Süqut","Rusiya imperiyasının Cənubi Qafqazda genişlənməsi nəticəsində Quba xanlığı 1806-cı ildə Rusiya hakimiyyətinə keçdi."]]},
+{t:"Şəki xanlığı",c:"az",tag:"Azərbaycan tarixi · Xanlıq",date:"1743–1819",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1200&q=85",s:"Hacı Çələbi xanın müstəqillik mübarizəsi ilə tanınan xanlıq.",b:[["Hacı Çələbi xan","Şəki xanlığının əsasını Hacı Çələbi xan qoymuşdur. O, XVIII əsrin ortalarında bölgədə müstəqil hakimiyyət quraraq xarici müdaxilələrə qarşı mübarizə apardı."],["İqtisadi həyat","Şəki ipəkçilik, toxuculuq, sənətkarlıq və ticarətlə məşhur idi. Şəhər karvan yolları üzərində yerləşdiyinə görə bölgələrarası iqtisadi əlaqələrdə mühüm mövqeyə malik idi."],["Memarlıq","Şəki xan sarayı və şəhərin tarixi memarlıq mühiti xanlığın mədəni irsinin tanınmış nümunələridir. Şəbəkə sənəti və divar rəsmləri diqqət çəkir."],["Süqut","XIX əsrin əvvəllərində Rusiya imperiyasının bölgədə möhkəmlənməsi Şəki xanlığının müstəqilliyini məhdudlaşdırdı. 1819-cu ildə xanlıq ləğv edildi."]]},
+{t:"Şah İsmayıl Xətai",c:"people",tag:"Hökmdar və şair",date:"1487–1524",img:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=85",s:"Səfəvilər dövlətinin qurucusu və Azərbaycan türkcəsində yazan hökmdar-şair.",b:[["Həyatı","Şah İsmayıl 1487-ci ildə Ərdəbildə anadan olmuşdur. Atası Şeyx Heydər, babası Şeyx Cüneyd Səfəviyyə ordeninin rəhbərləri idi. Atasının ölümündən sonra tərəfdarlarının köməyi ilə siyasi mübarizəyə başladı."],["Dövlətin qurulması","1501-ci ildə Təbrizdə şah elan edilən İsmayıl qısa müddətdə geniş əraziləri hakimiyyəti altında birləşdirdi. O, Səfəvi dövlətinin əsasını qoydu."],["Şair Xətai","Şah İsmayıl Xətai təxəllüsü ilə Azərbaycan türkcəsində şeirlər yazmışdır. Onun yaradıcılığı Azərbaycan ədəbiyyatının inkişafında mühüm yer tutur."],["Çaldıran və son illəri","1514-cü ildə Çaldıran döyüşündə Osmanlı ordusuna məğlubiyyət Səfəvilərin qərbə doğru genişlənməsinə mane oldu. Şah İsmayıl 1524-cü ildə vəfat etdi."]]},
+{t:"Babək və Xürrəmilər hərəkatı",c:"az",tag:"Azərbaycan tarixi · Hərəkat",date:"IX əsr",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85",s:"Abbasilər xilafətinə qarşı uzun müddət davam etmiş böyük üsyan hərəkatı.",b:[["Tarixi şərait","IX əsrin əvvəllərində Abbasilər xilafətinin hakimiyyəti altında vergi, idarəçilik və sosial münasibətlərlə bağlı narazılıqlar mövcud idi. Xürrəmilər hərəkatı bu şəraitdə genişlənərək xilafətə qarşı müqavimətə çevrildi."],["Babəkin rəhbərliyi","Babək hərəkatın ən tanınmış rəhbəri idi. Onun əsas dayaq məntəqələrindən biri dağlıq ərazidə yerləşən Bəzz qalası olmuşdur. Qalanın müdafiəyə əlverişli mövqeyi müqavimətin uzun müddət davam etməsinə kömək edirdi."],["Mübarizə və nəticə","Xilafət hərəkatı yatırmaq üçün dəfələrlə hərbi qüvvələr göndərdi. Uzun mübarizədən sonra 837-ci ildə Bəzz qalası tutuldu. Babək əsir alındı və 838-ci ildə Samirrada edam edildi."],["Tarixi qiymətləndirmə","Xürrəmilər hərəkatı xilafətin bölgədəki hakimiyyətinə ciddi təsir göstərmişdir. Hərəkatın sosial tərkibi və ideologiyası tarixşünaslıqda müxtəlif mənbələr əsasında araşdırılır."]]},
+{t:"Qədim Misir sivilizasiyası",c:"world",tag:"Dünya tarixi · Sivilizasiya",date:"e.ə. IV minillikdən",img:"https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85",s:"Nil çayı boyunca yaranmış, minilliklər boyu davam etmiş qədim sivilizasiya.",b:[["Nil və dövlətin yaranması","Qədim Misir sivilizasiyası Nil çayının vadisində formalaşdı. Çayın daşması torpağı münbitləşdirir, əkinçiliyə şərait yaradırdı. E.ə. IV minilliyin sonlarında Yuxarı və Aşağı Misirin birləşməsi vahid dövlətin yaranması ilə əlaqələndirilir."],["Firon hakimiyyəti","Misir hökmdarları firon adlanırdı. Firon siyasi rəhbər olmaqla yanaşı dini dünyagörüşündə xüsusi mövqeyə malik idi. Məmurlar, kahinlər və yazıçılar idarəçilikdə mühüm rol oynayırdılar."],["Piramidalar və gündəlik həyat","Piramidalar fironların məqbərələri kimi tikilmişdir. Misirlilər daş memarlıq, riyaziyyat, təqvim, tibbi biliklər və heroqlif yazısı sahəsində inkişaf etmişdilər. Əhalinin böyük hissəsi əkinçilik və sənətkarlıqla məşğul olurdu."],["Din və sonrakı dövrlər","Misirlilərin dini çoxsaylı tanrılar və axirət həyatı təsəvvürləri ilə zəngin idi. Ra, Osiris, İsida və Horus tanınmış tanrılar sırasındadır. Misir müxtəlif dövrlərdə Assuriya, Fars, Makedoniya və Roma hakimiyyəti altına düşmüşdür."]]},
+{t:"Mesopotamiya və ilk şəhərlər",c:"world",tag:"Dünya tarixi · Sivilizasiya",date:"e.ə. IV–III minilliklər",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1200&q=85",s:"Dəclə və Fərat çayları arasında şəhər mədəniyyətinin inkişaf etdiyi bölgə.",b:[["Şəhərləşmə","Mesopotamiya Dəclə və Fərat çayları arasında yerləşən tarixi bölgədir. Suvarma əkinçiliyi, artıq məhsul və ticarət şəhərlərin böyüməsinə imkan verdi. Uruk, Ur və Laqaş qədim şəhər mərkəzləri idi."],["Şumerlər və yazı","Şumer şəhərlərində mixi yazı inkişaf etdi. İlk yazı nümunələri təsərrüfat qeydləri ilə bağlı olsa da, sonradan ədəbiyyat, hüquq və elmi biliklərin yazıya alınmasında istifadə edildi."],["Qanunlar və imperiyalar","Babil hökmdarı Hammurapinin qanunlar toplusu qədim hüquq tarixinin məşhur abidələrindəndir. Akkad, Babil və Assuriya dövlətləri Mesopotamiyanın siyasi tarixində mühüm rol oynamışdır."],["İrs","Mesopotamiya şəhər idarəçiliyi, yazı, astronomiya, riyaziyyat və hüquq ənənələrinin inkişafına töhfə vermişdir."]]},
+{t:"Qədim Yunanıstan",c:"world",tag:"Dünya tarixi · Sivilizasiya",date:"e.ə. II minillik – antik dövr",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1200&q=85",s:"Fəlsəfə, teatr, tarixşünaslıq və siyasi düşüncənin inkişaf etdiyi dünya.",b:[["Polislər","Qədim Yunanıstan vahid mərkəzləşdirilmiş dövlət deyildi. Afina, Sparta, Korinf və Fiva kimi müstəqil şəhər-dövlətlər — polislər mövcud idi. Hər polis öz qanunlarına və idarəçilik quruluşuna malik idi."],["Afina və Sparta","Afina ticarət, dənizçilik, fəlsəfə və incəsənətlə seçilirdi. Burada demokratiyanın qədim formalarından biri inkişaf etmişdi, lakin siyasi hüquqlar bütün əhaliyə şamil olunmurdu. Sparta hərbi tərbiyəsi ilə tanınırdı."],["Mədəniyyət və elm","Sokrat, Platon və Aristotel fəlsəfənin inkişafına təsir göstərmişlər. Herodot və Fukidid tarix yazıçılığının, Esxil, Sofokl və Evripid teatrın tanınmış nümayəndələridir."],["Makedoniya və ellinizm","Makedoniyalı İsgəndər e.ə. IV əsrdə Yunanıstandan Misirə və Hindistanın şimal-qərbinə qədər yürüşlər etdi. Sonrakı ellinist dövlətlər yunan mədəniyyətinin Şərq ənənələri ilə qarşılıqlı təsirini gücləndirdi."]]},
+{t:"Qədim Roma",c:"world",tag:"Dünya tarixi · İmperiya",date:"e.ə. 753 – eramızın 476-cı ili (Qərbi Roma)",img:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=85",s:"Respublika idarəçiliyi, hüquq, yollar və geniş imperiya ilə tarixə düşmüş dövlət.",b:[["Şəhərdən respublikaya","Roma ənənəsinə görə şəhərin əsası e.ə. 753-cü ildə qoyulmuşdur. Roma əvvəl krallıq, daha sonra respublika idarəçiliyinə keçdi. Senat, magistratlar və xalq yığıncaqları siyasi sistemin əsas qurumları idi."],["Aralıq dənizində yüksəliş","Pun müharibələrindən sonra Roma Aralıq dənizi hövzəsində əsas gücə çevrildi. Respublikanın son dövründə daxili mübarizə və sərkərdələrin nüfuzunun artması vətəndaş müharibələrinə səbəb oldu."],["İmperiya dövrü","Avqustun hakimiyyəti ilə imperiya dövrü başlandı. Roma yollar, su kəmərləri, şəhərlər, hüquq sistemi və hərbi təşkilatlanma sahəsində böyük irs qoydu."],["Parçalanma və irs","395-ci ildə imperiya şərq və qərb hissələrinə ayrıldı. Qərbi Roma 476-cı ildə süqut etdi; Şərqi Roma, yəni Bizans isə 1453-cü ilədək yaşadı."]]},
+{t:"Skandinaviya mifologiyası",c:"myth",tag:"Mifologiya · Norse",date:"Orta əsr mənbələrində qorunmuş qədim inanclar",img:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85",s:"Odin, Tor, Loki, doqquz aləm və Raqnarok haqqında inanclar.",b:[["Mənbələr və dünya modeli","Skandinaviya və ya Norse mifologiyası qədim german-skandinav xalqlarının dini təsəvvürlərini əks etdirir. Əsas yazılı məlumatlar Poetik Edda və Snorri Sturlusonun Nəsr Eddasında qorunmuşdur. Yggdrasil adlı dünya ağacı aləmləri bir-birinə bağlayır."],["Aesir və Vanir tanrıları","Odin müdriklik, hökmdarlıq və müharibə ilə əlaqələndirilir. Tor ildırım və insanların qorunması ilə tanınır; onun çəkici Mjölnir miflərin məşhur rəmzidir. Freyja sevgi və məhsuldarlıqla, Freyr isə bolluqla əlaqələndirilir."],["Loki və başqa varlıqlar","Loki hiyləgər və dəyişkən obrazdır; tanrılarla həm 
